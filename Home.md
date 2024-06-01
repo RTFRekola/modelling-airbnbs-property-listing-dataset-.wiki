@@ -78,44 +78,44 @@ Set up TensorBoard to visualise the behaviour of the tests.
 
 Modified the code to read operational test parameters from a YAML file (see the image below). 
 
-![modelling-airbnbs-property-listing-dataset-](img/nn_config_yaml.png?raw=true "Configuration file.")
+![modelling-airbnbs-property-listing-dataset-](../img/nn_config_yaml.png?raw=true "Configuration file.")
 
 These parameters include a set of optimisers, learning rates, hidden layer widths and model depths.
 Added functionality to save each of the tests in a separate folder of its own. The save data includes the RMSE loss, R^2 score, model training time, and average prediction making time. 
 
 Ran through tests with a range of parameters and saved each in its own folder and the best separately in a specific folder reserved for the best model. The input parameters tested the neural networks with three different depths (1, 3 and 6) and three different widths (4, 12 and 24). For simplicity each of the hidden layers had the same width. Each of these variations was fed into three optimisers (SGD, Adagrad and Adam). Additionally three values of learning rate were tested (0.0001, 0.001 and 0.01). All the test values combined produced altogether 81 different variations. The neural network architecture schematics of the tested variations are shown graphically below. 
 
-![modelling-airbnbs-property-listing-dataset-](img/NNarchitecture.png?raw=true "Neural network architecture for all tested variations with one, three or six hidden layers, each with a width of either 4, 12 or 24.")
+![modelling-airbnbs-property-listing-dataset-](../img/NNarchitecture.png?raw=true "Neural network architecture for all tested variations with one, three or six hidden layers, each with a width of either 4, 12 or 24.")
 
 #### First model - price per night as the label
 
 The test setting described above was first run with Price_Night as the label. Loss function behaviour in each of the tests was monitored with TensorBoard in VSC. The combined graphs of ten representative variations are shown below. TensorBoard smoothing was set to value 0.95.
 
-![modelling-airbnbs-property-listing-dataset-](img/TB-Price_Night.png?raw=true "Loss functions of the best 15 tests.")
+![modelling-airbnbs-property-listing-dataset-](../img/TB-Price_Night.png?raw=true "Loss functions of the best 15 tests.")
 
 The best prediction was produced with Adagrad, using three hidden layers, each with a width of 24, and learning rate of 0.01. See the image below for the neural network architecture, which produced the best results. 
 
-![modelling-airbnbs-property-listing-dataset-](img/Price_Night-3x24.png?raw=true "Best neural network for 'Price_Night'.")
+![modelling-airbnbs-property-listing-dataset-](../img/Price_Night-3x24.png?raw=true "Best neural network for 'Price_Night'.")
 
 #### Second model - number of bedrooms as the label
 
 The same code as above was run again, but this time the label was changed from the price per night to the number of bedrooms. A group of ten representative results are shown again as a TensorBoard graph below. 
 
-![modelling-airbnbs-property-listing-dataset-](img/TB-bedrooms.png?raw=true "Loss functions of the best 15 tests.")
+![modelling-airbnbs-property-listing-dataset-](../img/TB-bedrooms.png?raw=true "Loss functions of the best 15 tests.")
 
 The best prediction was produced with Adam, using three hidden layers, each with a width of 12, and learning rate of 0.01. See the image below for the neural network architecture, which produced the best results. 
 
-![modelling-airbnbs-property-listing-dataset-](img/bedrooms-3x12.png?raw=true "Best neural network for 'bedrooms'.")
+![modelling-airbnbs-property-listing-dataset-](../img/bedrooms-3x12.png?raw=true "Best neural network for 'bedrooms'.")
 
 #### Third model - category as the label
 
 The same code as above was run one more time. This time the label was set to the category. A group of ten representative results results are shown again as a TensorBoard graph below. 
 
-![modelling-airbnbs-property-listing-dataset-](img/TB-Category.png?raw=true "Loss functions of the best 15 tests.")
+![modelling-airbnbs-property-listing-dataset-](../img/TB-Category.png?raw=true "Loss functions of the best 15 tests.")
 
 The best prediction was produced with Adam, using 1 hidden layer, with a width of 4, and learning rate of 0.01. See the image below for the neural network architecture, which produced the best results. 
 
-![modelling-airbnbs-property-listing-dataset-](img/Category-1x4.png?raw=true "Best neural network for 'Category'.")
+![modelling-airbnbs-property-listing-dataset-](../img/Category-1x4.png?raw=true "Best neural network for 'Category'.")
 
 Best optimisers and the hyperparameters used to get the best results in each of the three aforementioned cases (values rounded to 4 significant decimal places):
 
