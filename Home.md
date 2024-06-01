@@ -85,7 +85,7 @@ Added functionality to save each of the tests in a separate folder of its own. T
 
 Ran through tests with a range of parameters and saved each in its own folder and the best separately in a specific folder reserved for the best model. The input parameters tested the neural networks with three different depths (1, 3 and 6) and three different widths (4, 12 and 24). For simplicity each of the hidden layers had the same width. Each of these variations was fed into three optimisers (SGD, Adagrad and Adam). Additionally three values of learning rate were tested (0.0001, 0.001 and 0.01). All the test values combined produced altogether 81 different variations. The neural network architecture schematics of the tested variations are shown graphically below. 
 
-![modelling-airbnbs-property-listing-dataset-](../img/NNarchitecture.png?raw=true "Neural network architecture for all tested variations with one, three or six hidden layers, each with a width of either 4, 12 or 24.")
+![modelling-airbnbs-property-listing-dataset-](../modelling-airbnbs-property-listing-dataset-/img/NNarchitecture.png?raw=true "Neural network architecture for all tested variations with one, three or six hidden layers, each with a width of either 4, 12 or 24.")
 
 #### First model - price per night as the label
 
