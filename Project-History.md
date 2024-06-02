@@ -1,5 +1,3 @@
-## Project History
-
 ### Set Up the Environment
 Created a new repository in GitHub called <b>modelling-airbnbs-property-listing-dataset</b> and added the URL for the remote repository where to push the local repository.
 
