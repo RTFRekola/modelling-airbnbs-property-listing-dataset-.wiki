@@ -35,7 +35,7 @@ Build a system to train and evaluate machine learning models.
 
 Read the numerical values data in as the data for machine learning models. Used four different sklearn regression models to analyse the Airbnb data with: SGDRegressor, DecisionTreeRegressor, RandomForestRegressor, and GradientBoostingRegressor. Analysed the quality of SGDRegressor with RMSE and R-squared methods, and a specific function that manually performs a grid search over a range of hyperparameter values in order to find the ones that provide highest performance metrics value. Furthermore, analysed each of the models with the sklearn built-in GridSearchCV. 
 
-Best models and the hyperparameters used to get them (values rounded to 4 decimal places):
+Best models and the hyperparameters used to get them (values rounded to 2-4 decimal places):
 
 | Estimator                   | Training RMSE         | Validation RMSE        | Test RMSE             | Training R^2 | Validation R^2 | Test R^2 | 
 | ---------                   | -------------         | ---------------        | ---------             | ------------ | -------------- | -------- | 
