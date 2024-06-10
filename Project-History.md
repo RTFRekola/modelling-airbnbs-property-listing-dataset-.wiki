@@ -37,19 +37,19 @@ Read the numerical values data in as the data for machine learning models. Used 
 
 Best models and the hyperparameters used to get them (values rounded to 4 decimal places):
 
-| Estimator                   | Training RMSE          | Validation RMSE         | Test RMSE              | Training R^2 | Validation R^2 | Test R^2 | 
-| ---------                   | -------------          | ---------------         | ---------              | ------------ | -------------- | -------- | 
-| SGD Regressor               | 0.1476×10<sup>15</sup> | 0.1497×10<sup>15</sup>  | 0.1432×10<sup>15</sup> | -1.2743      | -1.2587        | -1.3848  | 
-| Decision Tree Regressor     | 1.2056                 | 1.4176                  | 1.40852                | -4.0183      | -6.5151        | -9.2523  | 
-| Random Forest Regressor     | 0.4774                 | 1.3892                  | 1.3669                 | 0.75129      | -4.0843        | -4.0121  | 
-| Gradient Boosting Regressor | 0.9816                 | 1.3784                  | 1.3510                 | -2.0177      | -7.3480        | -9.4427  | 
+| Estimator                   | Training RMSE         | Validation RMSE        | Test RMSE             | Training R^2 | Validation R^2 | Test R^2 | 
+| ---------                   | -------------         | ---------------        | ---------             | ------------ | -------------- | -------- | 
+| SGD Regressor               | 8.836×10<sup>12</sup> | 8.248×10<sup>12</sup>  | 8.179×10<sup>12</sup> | -9.2893      | -6.9361        | -8.6161  | 
+| Decision Tree Regressor     | 102.17                | 120.54                 | 123.48                | -0.5151      | -1.2351        | -1.6994  | 
+| Random Forest Regressor     |  79.59                | 104.89                 | 109.53                |  0.0479      | -0.9690        | -1.2360  | 
+| Gradient Boosting Regressor |  68.46                | 101.62                 | 106.56                |  0.4217      | -0.2553        | -0.6332  | 
 
 | Estimator                   | Hyperparameters for the best model results given above |
 | ---------                   | ------------------------------------------------------ |
-| SGD Regressor               | "alpha": 0.001, "eta0": 0.01, "learning_rate": "constant", "max_iter": 400, "power_t": 0.9 |
-| Decision Tree Regressor     | "criterion": "poisson", "max_depth": 2, "min_samples_leaf": 1, "min_samples_split": 2 |
-| Random Forest Regressor     | "bootstrap": true, "criterion": "friedman_mse", "min_samples_leaf": 1, "n_estimators": 50 |
-| Gradient Boosting Regressor | "learning_rate": 0.2, "loss": "huber", "min_samples_leaf": 4, "n_estimators": 10 |
+| SGD Regressor               | "alpha": 10.0, "eta0": 0.01, "learning_rate": "constant", "max_iter": 1000, "power_t": 0.5 |
+| Decision Tree Regressor     | "criterion": "poisson", "max_depth": 2, "min_samples_leaf": 2, "min_samples_split": 2 |
+| Random Forest Regressor     | "bootstrap": true, "criterion": "poisson", "min_samples_leaf": 4, "n_estimators": 400 |
+| Gradient Boosting Regressor | "learning_rate": 0.01, "loss": "squared_error", "min_samples_leaf": 4, "n_estimators": 400 |
 
 Negative R squared values indicate a non-linear x on y dependance or possibly some other problem, which is likely to be tied together with the fact that the number of data points used in this study was very limited to begin with. Whether overfitting could truly explain the high RMSE values of SGD Regressor is a matter of further study and might still not be resolved, given the small amount of data. 
 
