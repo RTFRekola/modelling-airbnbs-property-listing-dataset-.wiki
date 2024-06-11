@@ -59,12 +59,26 @@ Imported Airbnb data with column "Category" as the label. Trained sklearn Logist
 
 Best models and the hyperparameters used to get them (values rounded to 4 decimal places):
 
-| Estimator | Validation score | F1 score | Accuracy | Hyperparameters |
-| ----- | ---------------- | -------- | -------- | ----------------| 
-| Logistic Regression | 0.7626 | 0.8394 | 0.8370 | "C": 1, "max_iter": 10, "solver": "newton-cg" |
-| Decision Tree Classifier | 0.7486 | 0.9677 | 0.9658 | "criterion": "gini", "max_depth": 20, "min_samples_leaf": 1, "min_samples_split": 4 |
-| Random Forest Classifier | 0.8029 | 0.9079 | 0.9034 | "bootstrap": true, "criterion": "gini", "min_samples_leaf": 4, "n_estimators": 200 |
-| Gradient Boosting Classifier | 0.7848 | 0.9779 | 0.9779 | "criterion": "squared_error", "learning_rate": 0.1, "min_samples_leaf": 1, "n_estimators": 50 |
+| Estimator                    | Training Accuracy | Validation Accuracy | Test Accuracy | Training F1 score | Validation F1 Score | Test F1 Score | 
+| ---------                    | ----------------- | ------------------- | ------------- | ----------------- | ------------------- | ------------- | 
+| Logistic Regression          | 0.4242            | 0.3765              | 0.3524        | 0.4500            | 0.4180              | 0.3867        | 
+| Decision Tree Classifier     | 0.9091            | 0.2620              | 0.2229        | 0.9091            | 0.2672              | 0.2232        |
+| Random Forest Classifier     | 1.0000            | 0.3313              | 0.3133        | 1.0000            | 0.3537              | 0.3313        |
+| Gradient Boosting Classifier | 0.8424            | 0.3373              | 0.3133        | 0.8418            | 0.3641              | 0.3210        |
+
+| Estimator                    | Training Recall | Validation Recall | Test Recall | Training Precision | Validation Precision | Test Precision | 
+| ---------                    | --------------- | ----------------- | ----------- | -----------------  | -------------------  | -------------- | 
+| Logistic Regression          | 0.4002          | 0.3491            | 0.3377      | 0.4789             | 0.3517               | 0.4052         | 
+| Decision Tree Classifier     | 0.9076          | 0.2508            | 0.2200      | 0.9135             | 0.2486               | 0.2222         |
+| Random Forest Classifier     | 1.0000          | 0.3122            | 0.3033      | 1.0000             | 0.3051               | 0.2969         |
+| Gradient Boosting Classifier | 0.8418          | 0.3150            | 0.3020      | 0.8763             | 0.3005               | 0.3015         |
+
+| Estimator                    | Hyperparameters for the best model results given above                                        |
+| ---------                    | ------------------------------------------------------                                        |
+| Logistic Regression          | "C": 0.5, "max_iter": 10, "solver": "newton-cholesky"                                         |
+| Decision Tree Classifier     | "criterion": "entropy", "max_depth": 20, "min_samples_leaf": 1, "min_samples_split": 4        |
+| Random Forest Classifier     | "bootstrap": true, "criterion": "log_loss", "min_samples_leaf": 1, "n_estimators": 100        |
+| Gradient Boosting Classifier | "criterion": "friedman_mse", "learning_rate": 0.01, "min_samples_leaf": 4, "n_estimators": 20 |
 
 Both classification and regression models could potentially be improved by going through even more hyperparameters and adding more values in each to test. Overall, a better model could be found by testing also more models, besides the ones tested here. 
 
