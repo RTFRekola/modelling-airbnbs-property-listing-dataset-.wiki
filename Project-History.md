@@ -31,9 +31,7 @@ Extracted all numerical values (columns with numbers) into a Pandas DataFrame wi
 
 ### Regression Model Creation
 
-Build a system to train and evaluate machine learning models. 
-
-Read the numerical values data in as the data for machine learning models. Used four different sklearn regression models to analyse the Airbnb data with: SGDRegressor, DecisionTreeRegressor, RandomForestRegressor, and GradientBoostingRegressor. Analysed the quality of SGDRegressor with RMSE and R-squared methods, and a specific function that manually performs a grid search over a range of hyperparameter values in order to find the ones that provide highest performance metrics value. Furthermore, analysed each of the models with the sklearn built-in GridSearchCV. 
+Read the numerical values data in as the data for machine learning models, using column "Price_Night" as the label. Used four different sklearn regression models to analyse the Airbnb data with: SGDRegressor, DecisionTreeRegressor, RandomForestRegressor, and GradientBoostingRegressor. Analysed the quality of SGDRegressor with RMSE and R-squared methods, and a specific function that manually performs a grid search over a range of hyperparameter values in order to find the ones that provide highest performance metrics value. Furthermore, analysed each of the models with the sklearn built-in GridSearchCV. 
 
 Best models and the hyperparameters used to get them (values rounded to 2-4 decimal places):
 
@@ -44,11 +42,11 @@ Best models and the hyperparameters used to get them (values rounded to 2-4 deci
 | Random Forest Regressor     |  79.59                | 104.89                 | 109.53                |  0.0479      | -0.9690        | -1.2360  | 
 | Gradient Boosting Regressor |  68.46                | 101.62                 | 106.56                |  0.4217      | -0.2553        | -0.6332  | 
 
-| Estimator                   | Hyperparameters for the best model results given above |
-| ---------                   | ------------------------------------------------------ |
+| Estimator                   | Hyperparameters for the best model results given above                                     |
+| ---------                   | ------------------------------------------------------                                     |
 | SGD Regressor               | "alpha": 10.0, "eta0": 0.01, "learning_rate": "constant", "max_iter": 1000, "power_t": 0.5 |
-| Decision Tree Regressor     | "criterion": "poisson", "max_depth": 2, "min_samples_leaf": 2, "min_samples_split": 2 |
-| Random Forest Regressor     | "bootstrap": true, "criterion": "poisson", "min_samples_leaf": 4, "n_estimators": 400 |
+| Decision Tree Regressor     | "criterion": "poisson", "max_depth": 2, "min_samples_leaf": 2, "min_samples_split": 2      |
+| Random Forest Regressor     | "bootstrap": true, "criterion": "poisson", "min_samples_leaf": 4, "n_estimators": 400      |
 | Gradient Boosting Regressor | "learning_rate": 0.01, "loss": "squared_error", "min_samples_leaf": 4, "n_estimators": 400 |
 
 Negative R squared values indicate a non-linear x on y dependance or possibly some other problem, which is likely to be tied together with the fact that the number of data points used in this study was very limited to begin with. Whether overfitting could truly explain the high RMSE values of SGD Regressor is a matter of further study and might still not be resolved, given the small amount of data. 
@@ -79,6 +77,12 @@ Best models and the hyperparameters used to get them (values rounded to 4 decima
 | Decision Tree Classifier     | "criterion": "entropy", "max_depth": 20, "min_samples_leaf": 1, "min_samples_split": 4        |
 | Random Forest Classifier     | "bootstrap": true, "criterion": "log_loss", "min_samples_leaf": 1, "n_estimators": 100        |
 | Gradient Boosting Classifier | "criterion": "friedman_mse", "learning_rate": 0.01, "min_samples_leaf": 4, "n_estimators": 20 |
+
+### Performance analysis and future improvements
+
+Before delving into any deeper analysis, the fact remains that the initial dataset is quite limited in the sense of what is commonly used and what machine learning is needed for. 
+
+Overfitting or underfitting may be a result of incorrect choice of hyperparameters. Here we tried to give a wide range of meaningful hyperparameters and tested all the combinations of them. However, some unexpected hyperparameter or combination of them may have been overlooked. 
 
 Both classification and regression models could potentially be improved by going through even more hyperparameters and adding more values in each to test. Overall, a better model could be found by testing also more models, besides the ones tested here. 
 
