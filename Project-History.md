@@ -49,7 +49,7 @@ Best models and the hyperparameters used to get them (values rounded to 2-4 deci
 | Random Forest Regressor     | "bootstrap": true, "criterion": "poisson", "min_samples_leaf": 4, "n_estimators": 400      |
 | Gradient Boosting Regressor | "learning_rate": 0.01, "loss": "squared_error", "min_samples_leaf": 4, "n_estimators": 400 |
 
-Negative R squared values indicate a non-linear x on y dependance or possibly some other problem, which is likely to be tied together with the fact that the number of data points used in this study was very limited to begin with. Whether overfitting could truly explain the high RMSE values of SGD Regressor is a matter of further study and might still not be resolved, given the small amount of data. 
+Negative R squared values indicate a non-linear x on y dependance or possibly some other problem, which is likely to be tied together with the fact that the number of data points used in this study was very limited to begin with. Whether overfitting could truly explain the high RMSE values of SGD Regressor is a matter of further study and might still not be resolved, given the small amount of data. Results for all other regression models are acceptable and expected. 
 
 ### Classification Model Creation
 
@@ -78,13 +78,13 @@ Best models and the hyperparameters used to get them (values rounded to 4 decima
 | Random Forest Classifier     | "bootstrap": true, "criterion": "log_loss", "min_samples_leaf": 1, "n_estimators": 100        |
 | Gradient Boosting Classifier | "criterion": "friedman_mse", "learning_rate": 0.01, "min_samples_leaf": 4, "n_estimators": 20 |
 
-### Performance analysis and future improvements
+Results for test and validation sets were quite appalling through all tested classifiers. In each case the logistic regression gave slightly better result than any of the other. For training sets, however, the situation was reversed as logistic regression was significantly lower than for the other classifiers. Results for the random forest classifier are suspect, as it claims to have no false positives nor false negatives in the set, just true positives. As a range of hyperparameters was tested for each classifier, the results are likely to represent the challenges of running machine learning algorithms with very limited data sets. 
 
-Before delving into any deeper analysis, the fact remains that the initial dataset is quite limited in the sense of what is commonly used and what machine learning is needed for. 
+### Future Improvements
 
-Overfitting or underfitting may be a result of incorrect choice of hyperparameters. Here we tried to give a wide range of meaningful hyperparameters and tested all the combinations of them. However, some unexpected hyperparameter or combination of them may have been overlooked. 
+Before delving into any deeper analysis, the fact remains that the initial dataset is quite small in the sense of what is commonly used and what machine learning is needed for. Overfitting or underfitting may also be a result of incorrect choice of hyperparameters. Here we tried to give a wide range of meaningful hyperparameters and tested all the combinations of them. However, some unexpected hyperparameter or combination of them may have been overlooked. 
 
-Both classification and regression models could potentially be improved by going through even more hyperparameters and adding more values in each to test. Overall, a better model could be found by testing also more models, besides the ones tested here. 
+Both classification and regression models could potentially be improved by going through even more hyperparameters and adding more values in each to test. Overall, a better model could be found by testing also more models, besides the ones tested here. The most obvious way to improve results, in this case, would, however, be to harvest more data to analyse. 
 
 ### Configurable Neural Network Creation
 
