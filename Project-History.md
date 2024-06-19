@@ -35,21 +35,21 @@ Read the numerical values data in as the data for machine learning models, using
 
 Best models and the hyperparameters used to get them (values rounded to 2-4 decimal places):
 
-| Estimator                   | Training RMSE         | Validation RMSE        | Test RMSE             | Training R^2 | Validation R^2 | Test R^2 | 
-| ---------                   | -------------         | ---------------        | ---------             | ------------ | -------------- | -------- | 
-| SGD Regressor               | 8.836×10<sup>12</sup> | 8.248×10<sup>12</sup>  | 8.179×10<sup>12</sup> | -9.2893      | -6.9361        | -8.6161  | 
-| Decision Tree Regressor     | 102.17                | 120.54                 | 123.48                | -0.5151      | -1.2351        | -1.6994  | 
-| Random Forest Regressor     |  79.59                | 104.89                 | 109.53                |  0.0479      | -0.9690        | -1.2360  | 
-| Gradient Boosting Regressor |  68.46                | 101.62                 | 106.56                |  0.4217      | -0.2553        | -0.6332  | 
+| Estimator                   | Training RMSE | Validation RMSE | Test RMSE | Training R^2 | Validation R^2 | Test R^2 | 
+| ---------                   | ------------- | --------------- | --------- | ------------ | -------------- | -------- | 
+| SGD Regressor               | 117.07        | 122.30          | 118.83    | -0.8984      | -2.5996        | -1.5353  | 
+| Decision Tree Regressor     |  77.49        | 121.24          | 121.26    |  0.6059      | -0.7443        | -0.1470  | 
+| Random Forest Regressor     |  74.09        | 106.77          | 107.81    |  0.5515      | -0.7309        | -0.3070  | 
+| Gradient Boosting Regressor |  67.44        | 112.71          | 110.33    |  0.6575      | -0.6844        | -0.2206  | 
 
-| Estimator                   | Hyperparameters for the best model results given above                                     |
-| ---------                   | ------------------------------------------------------                                     |
-| SGD Regressor               | "alpha": 10.0, "eta0": 0.01, "learning_rate": "constant", "max_iter": 1000, "power_t": 0.5 |
-| Decision Tree Regressor     | "criterion": "poisson", "max_depth": 2, "min_samples_leaf": 2, "min_samples_split": 2      |
-| Random Forest Regressor     | "bootstrap": true, "criterion": "poisson", "min_samples_leaf": 4, "n_estimators": 400      |
-| Gradient Boosting Regressor | "learning_rate": 0.01, "loss": "squared_error", "min_samples_leaf": 4, "n_estimators": 400 |
+| Estimator                   | Hyperparameters for the best model results given above                                         |
+| ---------                   | ------------------------------------------------------                                         |
+| SGD Regressor               | "alpha": 0.001, "eta0": 0.0001, "learning_rate": "constant", "max_iter": 50000, "power_t": 0.1 |
+| Decision Tree Regressor     | "criterion": "poisson", "max_depth": 5, "min_samples_leaf": 4, "min_samples_split": 4          |
+| Random Forest Regressor     | "bootstrap": true, "criterion": "squared_error", "min_samples_leaf": 4, "n_estimators": 50     |
+| Gradient Boosting Regressor | "learning_rate": 0.1, "loss": "absolute_error", "min_samples_leaf": 4, "n_estimators": 400 |
 
-Negative R squared values indicate a non-linear x on y dependance or possibly some other problem, which is likely to be tied together with the fact that the number of data points used in this study was very limited to begin with. Whether overfitting could truly explain the high RMSE values of SGD Regressor is a matter of further study and might still not be resolved, given the small amount of data. Results for all other regression models are acceptable and expected. 
+Negative R squared values indicate a non-linear x on y dependance or possibly some other problem, which is likely to be tied together with the fact that the number of data points used in this study was very limited to begin with. Given this constraint, results for SGD Regressor are surprisibly good. Results for all other regression models are acceptable and expected. 
 
 ### Classification Model Creation
 
