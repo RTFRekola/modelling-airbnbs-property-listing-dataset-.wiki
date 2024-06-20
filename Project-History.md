@@ -57,23 +57,23 @@ Imported Airbnb data with column "Category" as the label. Trained sklearn Logist
 
 Best models and the hyperparameters used to get them (values rounded to 4 decimal places):
 
-| Estimator                    | Training Accuracy | Validation Accuracy | Test Accuracy | Training F1 score | Validation F1 Score | Test F1 Score | 
-| ---------                    | ----------------- | ------------------- | ------------- | ----------------- | ------------------- | ------------- | 
-| Logistic Regression          | 0.4242            | 0.3765              | 0.3524        | 0.4500            | 0.4180              | 0.3867        | 
-| Decision Tree Classifier     | 0.9091            | 0.2620              | 0.2229        | 0.9091            | 0.2672              | 0.2232        |
-| Random Forest Classifier     | 1.0000            | 0.3313              | 0.3133        | 1.0000            | 0.3537              | 0.3313        |
+| Estimator              | Training Accuracy | Validation Accuracy | Test Accuracy | Training F1 score | Validation F1 Score | Test F1 Score | 
+| ---------              | ----------------- | ------------------- | ------------- | ----------------- | ------------------- | ------------- | 
+| Logistic Regression    | 0.3455            | 0.2922              | 0.2952        | 0.3545            | 0.3003              | 0.3022        | 
+| Decision Tree Classifier | 0.9091            | 0.2620              | 0.2229        | 0.9091            | 0.2672              | 0.2232        |
+| Random Forest Classifier | 1.0000            | 0.3313              | 0.3133        | 1.0000            | 0.3537              | 0.3313        |
 | Gradient Boosting Classifier | 0.8424            | 0.3373              | 0.3133        | 0.8418            | 0.3641              | 0.3210        |
 
-| Estimator                    | Training Recall | Validation Recall | Test Recall | Training Precision | Validation Precision | Test Precision | 
-| ---------                    | --------------- | ----------------- | ----------- | -----------------  | -------------------  | -------------- | 
-| Logistic Regression          | 0.4002          | 0.3491            | 0.3377      | 0.4789             | 0.3517               | 0.4052         | 
-| Decision Tree Classifier     | 0.9076          | 0.2508            | 0.2200      | 0.9135             | 0.2486               | 0.2222         |
-| Random Forest Classifier     | 1.0000          | 0.3122            | 0.3033      | 1.0000             | 0.3051               | 0.2969         |
+| Estimator                 | Training Recall | Validation Recall | Test Recall | Training Precision | Validation Precision | Test Precision | 
+| ---------                 | --------------- | ----------------- | ----------- | -----------------  | -------------------  | -------------- | 
+| Logistic Regression       | 0.3308          | 0.2693            | 0.2871      | 0.3494             | 0.2735               | 0.2900         | 
+| Decision Tree Classifier  | 0.9076          | 0.2508            | 0.2200      | 0.9135             | 0.2486               | 0.2222         |
+| Random Forest Classifier  | 1.0000          | 0.3122            | 0.3033      | 1.0000             | 0.3051               | 0.2969         |
 | Gradient Boosting Classifier | 0.8418          | 0.3150            | 0.3020      | 0.8763             | 0.3005               | 0.3015         |
 
 | Estimator                    | Hyperparameters for the best model results given above                                        |
 | ---------                    | ------------------------------------------------------                                        |
-| Logistic Regression          | "C": 0.5, "max_iter": 10, "solver": "newton-cholesky"                                         |
+| Logistic Regression          | "C": 0.1, "max_iter": 10, "solver": "newton-cg"                                               |
 | Decision Tree Classifier     | "criterion": "entropy", "max_depth": 20, "min_samples_leaf": 1, "min_samples_split": 4        |
 | Random Forest Classifier     | "bootstrap": true, "criterion": "log_loss", "min_samples_leaf": 1, "n_estimators": 100        |
 | Gradient Boosting Classifier | "criterion": "friedman_mse", "learning_rate": 0.01, "min_samples_leaf": 4, "n_estimators": 20 |
