@@ -60,29 +60,29 @@ Best models and the hyperparameters used to get them (values rounded to 4 decima
 | Estimator              | Training Accuracy | Validation Accuracy | Test Accuracy | Training F1 score | Validation F1 Score | Test F1 Score | 
 | ---------              | ----------------- | ------------------- | ------------- | ----------------- | ------------------- | ------------- | 
 | Logistic Regression    | 0.3455            | 0.2922              | 0.2952        | 0.3545            | 0.3003              | 0.3022        | 
-| Decision Tree Classifier | 0.9091            | 0.2620              | 0.2229        | 0.9091            | 0.2672              | 0.2232        |
-| Random Forest Classifier | 1.0000            | 0.3313              | 0.3133        | 1.0000            | 0.3537              | 0.3313        |
-| Gradient Boosting Classifier | 0.8424            | 0.3373              | 0.3133        | 0.8418            | 0.3641              | 0.3210        |
+| Decision Tree Classifier | 0.6970          | 0.3072              | 0.3163        | 0.6983            | 0.3168              | 0.3186        |
+| Random Forest Classifier | 0.7879          | 0.3554              | 0.3373        | 0.7887            | 0.3568              | 0.3429        |
+| Gradient Boosting Classifier | 0.9879      | 0.3464              | 0.3494        | 0.9879            | 0.3464              | 0.3509        |
 
 | Estimator                 | Training Recall | Validation Recall | Test Recall | Training Precision | Validation Precision | Test Precision | 
 | ---------                 | --------------- | ----------------- | ----------- | -----------------  | -------------------  | -------------- | 
 | Logistic Regression       | 0.3308          | 0.2693            | 0.2871      | 0.3494             | 0.2735               | 0.2900         | 
-| Decision Tree Classifier  | 0.9076          | 0.2508            | 0.2200      | 0.9135             | 0.2486               | 0.2222         |
-| Random Forest Classifier  | 1.0000          | 0.3122            | 0.3033      | 1.0000             | 0.3051               | 0.2969         |
-| Gradient Boosting Classifier | 0.8418          | 0.3150            | 0.3020      | 0.8763             | 0.3005               | 0.3015         |
+| Decision Tree Classifier  | 0.6936          | 0.2933            | 0.3125      | 0.7003             | 0.2849               | 0.3106         |
+| Random Forest Classifier  | 0.7774          | 0.3411            | 0.3272      | 0.8139             | 0.3640               | 0.3331         |
+| Gradient Boosting Classifier | 0.9892       | 0.3424            | 0.3400      | 0.9883             | 0.3516               | 0.3477         |
 
-| Estimator                    | Hyperparameters for the best model results given above                                        |
-| ---------                    | ------------------------------------------------------                                        |
-| Logistic Regression          | "C": 0.1, "max_iter": 10, "solver": "newton-cg"                                               |
-| Decision Tree Classifier     | "criterion": "entropy", "max_depth": 20, "min_samples_leaf": 1, "min_samples_split": 4        |
-| Random Forest Classifier     | "bootstrap": true, "criterion": "log_loss", "min_samples_leaf": 1, "n_estimators": 100        |
-| Gradient Boosting Classifier | "criterion": "friedman_mse", "learning_rate": 0.01, "min_samples_leaf": 4, "n_estimators": 20 |
+| Estimator                    | Hyperparameters for the best model results given above                                         |
+| ---------                    | ------------------------------------------------------                                         |
+| Logistic Regression          | "C": 0.1, "max_iter": 10, "solver": "newton-cg"                                                |
+| Decision Tree Classifier     | "criterion": "entropy", "max_depth": 10, "min_samples_leaf": 4, "min_samples_split": 4         |
+| Random Forest Classifier     | "bootstrap": true, "criterion": "gini", "min_samples_leaf": 4, "n_estimators": 500             |
+| Gradient Boosting Classifier | "criterion": "friedman_mse", "learning_rate": 0.05, "min_samples_leaf": 1, "n_estimators": 200 |
 
-Results for test and validation sets were quite appalling through all tested classifiers. In each case the logistic regression gave slightly better result than any of the other. For training sets, however, the situation was reversed as logistic regression was significantly lower than for the other classifiers. Results for the random forest classifier are suspect, as it claims to have no false positives nor false negatives in the set, just true positives. As a range of hyperparameters was tested for each classifier, the results are likely to represent the challenges of running machine learning algorithms with very limited data sets. 
+Results for test and validation sets were quite similar through all tested classifiers - all somewhat low. For training sets the results were significantly higher, with logistic regression as the exception. Results for the gradient boosting classifier are suspiciously high, with the assumption that the results are quite unlikely to be good due to the challenges of running machine learning algorithms with very limited data sets. In each case the tested range of hyperparameters was extended sufficiently wide that neither extreme produced the best results, unless it seemed otherwise appropriate. 
 
 ### Future Improvements
 
-Before delving into any deeper analysis, the fact remains that the initial dataset is quite small in the sense of what is commonly used and what machine learning is needed for. Overfitting or underfitting may also be a result of incorrect choice of hyperparameters. Here we tried to give a wide range of meaningful hyperparameters and tested all the combinations of them. However, some unexpected hyperparameter or combination of them may have been overlooked. 
+Before delving into any deeper analysis, the fact remains that the initial dataset is quite small in the sense of what is commonly used and what machine learning is needed for. Overfitting or underfitting may also be a result of incomplete choice of hyperparameters or too sparce spacing of their values. Here we tried to give a wide range of meaningful hyperparameters and tested all the combinations of them. However, some unexpected hyperparameter or combination of them may have been overlooked. 
 
 Both classification and regression models could potentially be improved by going through even more hyperparameters and adding more values in each to test. Overall, a better model could be found by testing also more models, besides the ones tested here. The most obvious way to improve results, in this case, would, however, be to harvest more data to analyse. 
 
