@@ -37,19 +37,19 @@ Best models and the hyperparameters used to get them (values rounded to 2-4 deci
 
 | Estimator                   | Training RMSE | Validation RMSE | Test RMSE | Training R^2 | Validation R^2 | Test R^2 | 
 | ---------                   | ------------- | --------------- | --------- | ------------ | -------------- | -------- | 
-| SGD Regressor               | 117.07        | 122.30          | 118.83    | -0.8984      | -2.5996        | -1.5353  | 
-| Decision Tree Regressor     |  77.49        | 121.24          | 121.26    |  0.6059      | -0.7443        | -0.1470  | 
-| Random Forest Regressor     |  74.09        | 106.77          | 107.81    |  0.5515      | -0.7309        | -0.3070  | 
-| Gradient Boosting Regressor |  67.44        | 112.71          | 110.33    |  0.6575      | -0.6844        | -0.2206  | 
+| SGD Regressor               | 88.61         | 108.28          | 112.72    | -0.6859      | -1.3880        | -1.4913  | 
+| Decision Tree Regressor     | 67.68         | 113.86          | 120.11    |  0.4607      | -1.5248        | -2.4404  | 
+| Random Forest Regressor     | 69.03         | 103.55          | 106.87    |  0.2218      | -0.6386        | -1.2231  | 
+| Gradient Boosting Regressor | 70.71         | 110.77          | 113.84    |  0.0397      | -1.1241        | -1.7023  | 
 
-| Estimator                   | Hyperparameters for the best model results given above                                         |
-| ---------                   | ------------------------------------------------------                                         |
-| SGD Regressor               | "alpha": 0.001, "eta0": 0.0001, "learning_rate": "constant", "max_iter": 50000, "power_t": 0.1 |
-| Decision Tree Regressor     | "criterion": "poisson", "max_depth": 5, "min_samples_leaf": 4, "min_samples_split": 4          |
-| Random Forest Regressor     | "bootstrap": true, "criterion": "squared_error", "min_samples_leaf": 4, "n_estimators": 50     |
-| Gradient Boosting Regressor | "learning_rate": 0.1, "loss": "absolute_error", "min_samples_leaf": 4, "n_estimators": 400 |
+| Estimator                  | Hyperparameters for the best model results given above                                                        |
+| ---------                  | ------------------------------------------------------                                                        |
+| SGD Regressor              | "alpha": 10.0, "eta0": 0.001, "learning_rate": "constant", "max_iter": 5000, "penalty": "l1", "power_t": 0.05 |
+| Decision Tree Regressor    | "criterion": "squared_error", "max_depth": 2, "min_samples_leaf": 2, "min_samples_split": 8                   |
+| Random Forest Regressor    | "bootstrap": true, "criterion": "friedman_mse", "min_samples_leaf": 4, "n_estimators": 50                     |
+| Gradient Boosting Regressor | "learning_rate": 0.5, "loss": "absolute_error", "min_samples_leaf": 4, "n_estimators": 50                    |
 
-Negative R squared values indicate a non-linear x on y dependance or possibly some other problem, which is likely to be tied together with the fact that the number of data points used in this study was very limited to begin with. Given this constraint, results for SGD Regressor are surprisibly good. Results for all other regression models are acceptable and expected. 
+Negative R squared values indicate a non-linear x on y dependance or possibly some other problem, which is likely to be tied together with the fact that the number of data points used in this study was very limited to begin with. Given this constraint, results for these regression models are acceptable and expected. 
 
 ### Classification Model Creation
 
