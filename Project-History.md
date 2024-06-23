@@ -59,26 +59,26 @@ Best models and the hyperparameters used to get them (values rounded to 4 decima
 
 | Estimator              | Training Accuracy | Validation Accuracy | Test Accuracy | Training F1 score | Validation F1 Score | Test F1 Score | 
 | ---------              | ----------------- | ------------------- | ------------- | ----------------- | ------------------- | ------------- | 
-| Logistic Regression    | 0.3455            | 0.2922              | 0.2952        | 0.3545            | 0.3003              | 0.3022        | 
-| Decision Tree Classifier | 0.6970          | 0.3072              | 0.3163        | 0.6983            | 0.3168              | 0.3186        |
-| Random Forest Classifier | 0.7879          | 0.3554              | 0.3373        | 0.7887            | 0.3568              | 0.3429        |
-| Gradient Boosting Classifier | 0.9879      | 0.3464              | 0.3494        | 0.9879            | 0.3464              | 0.3509        |
+| Logistic Regression    | 0.4303            | 0.3705              | 0.3494        | 0.4583            | 0.3858              | 0.3843        | 
+| Decision Tree Classifier | 0.4485          | 0.3072              | 0.2982        | 0.4958            | 0.3923              | 0.3734        |
+| Random Forest Classifier | 0.9515          | 0.3464              | 0.3464        | 0.9513            | 0.3562              | 0.3591        |
+| Gradient Boosting Classifier | 0.7455      | 0.3163              | 0.3554        | 0.7439            | 0.3292              | 0.3693        |
 
 | Estimator                 | Training Recall | Validation Recall | Test Recall | Training Precision | Validation Precision | Test Precision | 
 | ---------                 | --------------- | ----------------- | ----------- | -----------------  | -------------------  | -------------- | 
-| Logistic Regression       | 0.3308          | 0.2693            | 0.2871      | 0.3494             | 0.2735               | 0.2900         | 
-| Decision Tree Classifier  | 0.6936          | 0.2933            | 0.3125      | 0.7003             | 0.2849               | 0.3106         |
-| Random Forest Classifier  | 0.7774          | 0.3411            | 0.3272      | 0.8139             | 0.3640               | 0.3331         |
-| Gradient Boosting Classifier | 0.9892       | 0.3424            | 0.3400      | 0.9883             | 0.3516               | 0.3477         |
+| Logistic Regression       | 0.3954          | 0.3544            | 0.3255      | 0.4453             | 0.3851               | 0.3300         | 
+| Decision Tree Classifier  | 0.3826          | 0.2974            | 0.2764      | 0.5235             | 0.2565               | 0.2464         |
+| Random Forest Classifier  | 0.9450          | 0.3413            | 0.3296      | 0.9664             | 0.3671               | 0.3622         |
+| Gradient Boosting Classifier | 0.7368       | 0.3059            | 0.3393      | 0.8047             | 0.3150               | 0.3701         |
 
-| Estimator                    | Hyperparameters for the best model results given above                                         |
-| ---------                    | ------------------------------------------------------                                         |
-| Logistic Regression          | "C": 0.1, "max_iter": 10, "solver": "newton-cg"                                                |
-| Decision Tree Classifier     | "criterion": "entropy", "max_depth": 10, "min_samples_leaf": 4, "min_samples_split": 4         |
-| Random Forest Classifier     | "bootstrap": true, "criterion": "gini", "min_samples_leaf": 4, "n_estimators": 500             |
-| Gradient Boosting Classifier | "criterion": "friedman_mse", "learning_rate": 0.05, "min_samples_leaf": 1, "n_estimators": 200 |
+| Estimator                    | Hyperparameters for the best model results given above                                           |
+| ---------                    | ------------------------------------------------------                                           |
+| Logistic Regression          | "C": 0.5, "max_iter": 2, "solver": "newton-cholesky"}                                            |
+| Decision Tree Classifier     | "criterion": "gini", "max_depth": 2, "min_samples_leaf": 1, "min_samples_split": 2               |
+| Random Forest Classifier     | "bootstrap": true, "criterion": "gini", "min_samples_leaf": 2, "n_estimators": 1000              |
+| Gradient Boosting Classifier | "criterion": "friedman_mse", "learning_rate": 0.005, "min_samples_leaf": 16, "n_estimators": 500 |
 
-Results for test and validation sets were quite similar through all tested classifiers - all somewhat low. For training sets the results were significantly higher, with logistic regression as the exception. Results for the gradient boosting classifier are suspiciously high, with the assumption that the results are quite unlikely to be good due to the challenges of running machine learning algorithms with very limited data sets. In each case the tested range of hyperparameters was extended sufficiently wide that neither extreme produced the best results, unless it seemed otherwise appropriate. 
+Results for test and validation sets were quite similar through all tested classifiers - all somewhat low. For training sets the results were significantly higher for random forest and gradient boosting classifiers. Results for the random forest classifier are even suspiciously high, with the assumption that the results are quite unlikely to be good due to the challenges of running machine learning algorithms with very limited data sets. In each case the tested range of hyperparameters was extended sufficiently wide that neither extreme produced the best results, unless it seemed otherwise appropriate. 
 
 ### Future Improvements
 
