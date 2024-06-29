@@ -37,6 +37,22 @@ Best models and the hyperparameters used to get them (values rounded to 2-4 deci
 
 | Estimator                   | Training RMSE | Validation RMSE | Test RMSE | Training R^2 | Validation R^2 | Test R^2 | 
 | ---------                   | ------------- | --------------- | --------- | ------------ | -------------- | -------- | 
+| SGD Regressor               | 114.57        | 114.61          |  98.47    |  -1.7894     |  -1.1957       |  -0.3784 | 
+| Decision Tree Regressor     | 139.17        | 137.18          | 111.15    | -54.8174     | -53.7399       | -35.2976 | 
+| Random Forest Regressor     | 112.32        | 111.06          |  95.57    |  -3.0079     |  -2.2673       |  -1.3387 | 
+| Gradient Boosting Regressor | 126.68        | 123.91          |  99.49    | -24.8444     | -23.0115       | -12.8056 | 
+
+| Estimator                   | Hyperparameters for the best model results given above                                                       |
+| ---------                   | ------------------------------------------------------                                                       |
+| SGD Regressor               | "alpha": 0.00001, "eta0": 0.0001, "learning_rate": "constant", "max_iter": 1000, "penalty": "l1", "power_t": 0.3                                                                                  |
+| Decision Tree Regressor     | "ccp_alpha": 0.3, "criterion": "friedman_mse", "max_depth": 2, "max_features": 2, "min_impurity_decrease": 0.5, "min_samples_leaf": 15, "min_samples_split": 3, "min_weight_fraction_leaf": 0.3 |
+| Random Forest Regressor     | "bootstrap": true, "ccp_alpha": 0.99, "criterion": "squared_error", "max_depth": 2, "max_features": 2, "min_samples_leaf": 2, "min_samples_split": 20, "n_estimators": 10                   |
+| Gradient Boosting Regressor | "learning_rate": 0.05, "loss": "squared_error", "max_depth": 2, "max_features": 2, "min_impurity_decrease": 0.2, "min_samples_leaf": 6, "min_samples_split": 20, "n_estimators": 10              |
+
+Previous best models and the hyperparameters used to get them (values rounded to 2-4 decimal places):
+
+| Estimator                   | Training RMSE | Validation RMSE | Test RMSE | Training R^2 | Validation R^2 | Test R^2 | 
+| ---------                   | ------------- | --------------- | --------- | ------------ | -------------- | -------- | 
 | SGD Regressor               | 88.61         | 108.28          | 112.72    | -0.6859      | -1.3880        | -1.4913  | 
 | Decision Tree Regressor     | 67.68         | 113.86          | 120.11    |  0.4607      | -1.5248        | -2.4404  | 
 | Random Forest Regressor     | 69.03         | 103.55          | 106.87    |  0.2218      | -0.6386        | -1.2231  | 
