@@ -147,7 +147,7 @@ The same code as above was run one more time. This time the label was set to the
 
 The best prediction was produced with Adam, using 24 hidden layers, with a width of 12, and learning rate of 0.01. See the image below for the neural network architecture, which produced the best results. 
 
-![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/Category-1x4.png?raw=true "Best neural network for 'Category'.")
+![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/Category-24x12.png?raw=true "Best neural network for 'Category'.")
 
 Best optimisers and the hyperparameters used to get the best results in each of the three aforementioned cases (values rounded to 4 significant decimal places):
 
