@@ -123,7 +123,7 @@ Ran through tests with a range of parameters and saved each in its own folder an
 
 The test setting described above was first run with Price_Night as the label. Loss function behaviour in each of the tests was monitored with TensorBoard in VSC. The combined graphs of ten representative variations are shown below. TensorBoard smoothing was set to value 0.95.
 
-![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/TB-Price_Night.png?raw=true "Loss functions of the best 15 tests.")
+![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/TB-Price_Night.png?raw=true "Loss functions of 10 good tests.")
 
 The best prediction was produced with Adagrad, using three hidden layers, each with a width of 24, and learning rate of 0.01. See the image below for the neural network architecture, which produced the best results. 
 
@@ -133,7 +133,7 @@ The best prediction was produced with Adagrad, using three hidden layers, each w
 
 The same code as above was run again, but this time the label was changed from the price per night to the number of bedrooms. A group of ten representative results are shown again as a TensorBoard graph below. 
 
-![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/TB-bedrooms.png?raw=true "Loss functions of the best 15 tests.")
+![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/TB-bedrooms.png?raw=true "Loss functions of 10 good tests.")
 
 The best prediction was produced with Adam, using three hidden layers, each with a width of 12, and learning rate of 0.01. See the image below for the neural network architecture, which produced the best results. 
 
@@ -141,11 +141,11 @@ The best prediction was produced with Adam, using three hidden layers, each with
 
 #### Third model - category as the label
 
-The same code as above was run one more time. This time the label was set to the category. A group of ten representative results results are shown again as a TensorBoard graph below. 
+The same code as above was run one more time. This time the label was set to the category. A group of five representative results are shown as a TensorBoard graph below. 
 
-![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/TB-Category.png?raw=true "Loss functions of the best 15 tests.")
+![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/TB-Category.png?raw=true "Loss functions of 5 good tests.")
 
-The best prediction was produced with Adam, using 1 hidden layer, with a width of 4, and learning rate of 0.01. See the image below for the neural network architecture, which produced the best results. 
+The best prediction was produced with Adam, using 24 hidden layers, with a width of 12, and learning rate of 0.01. See the image below for the neural network architecture, which produced the best results. 
 
 ![modelling-airbnbs-property-listing-dataset-](https://raw.githubusercontent.com/RTFRekola/modelling-airbnbs-property-listing-dataset-/main/img/Category-1x4.png?raw=true "Best neural network for 'Category'.")
 
